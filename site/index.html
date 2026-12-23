@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NFL starters by date</title>
+<meta name="description" content="Pick any NFL team and date to see that day's depth chart starters on offense and defense, lined up on a field.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--field:#004c54;--new:#7df09a;--bg:color-mix(in srgb,var(--field) 72%,#000);--line:#ffffff66;--ink:#fff;--soft:#ffffffd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+header,footer{max-width:1240px;margin:auto;padding:20px max(16px,3vw)}
+h1{font:700 clamp(32px,5vw,44px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=date],button{font:600 16px Barlow,"Segoe UI",sans-serif;height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--field);color:#fff}
+button{cursor:pointer}button:hover:not(:disabled){background:color-mix(in srgb,var(--field) 85%,#fff)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+#track{position:relative;margin-top:14px;padding-top:26px}
+#track input{width:100%;height:32px;margin:0;display:block;accent-color:#fff;cursor:pointer}
+#ticks{position:absolute;left:8px;right:8px;top:0;height:26px}
+#ticks i{position:absolute;bottom:0;width:3px;margin-left:-1.5px;background:var(--new);border-radius:1px}
+#months{position:relative;height:20px;margin:0 8px;font-size:13px;color:var(--soft)}
+#months span{position:absolute}
+#status{margin:10px 0 0;min-height:3em}
+#status b{color:var(--new);font-weight:600}
+#field{position:relative;height:660px;background:var(--field);overflow:hidden;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 64px,#ffffff1a 64px 66px)}
+#in{position:relative;max-width:1240px;height:100%;margin:auto}
+#los{position:absolute;left:0;right:0;top:50%;height:3px;background:#a5acaf}
+.unit{position:absolute;left:max(16px,3vw);font:700 26px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.p{position:absolute;transform:translate(-50%,-22px);text-align:center;width:120px;line-height:1.1}
+.p u{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;text-decoration:none;font:700 17px "Barlow Condensed","Arial Narrow",sans-serif;background:#fff;color:#0b0f10}
+.d u{background:#0b0f10;color:#fff;box-shadow:0 0 0 2px #a5acaf}
+.x u{outline:2px dashed #fff;outline-offset:3px}
+.n u{background:var(--new);color:#0b0f10;box-shadow:0 0 0 4px color-mix(in srgb,var(--new) 35%,transparent)}
+.p small{display:block;font-size:13px;color:var(--soft)}
+.p strong{font:700 19px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}
+.gone{opacity:.65}
+footer{color:var(--soft);font-size:14px}footer a{color:inherit}footer p{margin:0 0 8px;max-width:75ch}
+@media(max-width:900px){#field{height:860px}#team{width:100%}label[for=team]{display:none}.p{width:74px}.p strong{font-size:17px}.unit{font-size:22px}}
+</style></head><body>
+<header>
+<h1 id="title">NFL starters by date</h1>
+<div class="row"><label for="team">Team</label><select id="team" aria-label="Team"></select>
+<label for="date">Date</label><input type="date" id="date">
+<button id="prev">Previous change</button><button id="next">Next change</button><button id="last">Latest</button></div>
+<div id="track"><div id="ticks" aria-hidden="true"></div><input type="range" id="range" aria-label="Date slider" min="0"></div>
+<div id="months" aria-hidden="true"></div>
+<p id="status" aria-live="polite"></p>
+</header>
+<main id="field"><div id="in"><div id="los"></div><div class="unit" style="top:14px" id="def">Defense</div><div class="unit" style="bottom:14px">Offense</div><div id="men"></div></div></main>
+<footer>
+<p>Highlighted markers are starters who are new at that position on the selected date. Bars above the slider are days when a starter changed; taller means more changes.</p>
+<p>Dashed rings are extra package spots. Charts list a nickel back beside a full base defense, so defense shows 12 spots. Some teams also list a fullback.</p>
+<p>Starter means the top-ranked player listed in each depth chart slot, using the day's last update (Eastern time). Alignment on the field is schematic. Depth charts may lag injuries and game-day decisions. “Name missing” means the source lists a player without a name.</p>
+<p>Data: <a href="https://github.com/nflverse/nflverse-data">nflverse</a> depth charts, <span id="through"></span>. Not affiliated with the NFL or its teams.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

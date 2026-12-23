@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local settings and secrets
+.env
+
+# Local publishing records
+rsconnect-python/

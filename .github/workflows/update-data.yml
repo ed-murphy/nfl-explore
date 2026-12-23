@@ -1,0 +1,32 @@
+name: Update depth charts
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # daily at 18:17 UTC (early afternoon Eastern)
+  workflow_dispatch: # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Rebuild site data
+        run: uv run --locked build.py
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- site/data.js; then
+            echo "No new depth charts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update depth charts" -- site/data.js
+          git push
